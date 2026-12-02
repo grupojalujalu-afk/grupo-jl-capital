@@ -2433,6 +2433,41 @@ if (indicadorFecha && indicadorImporte) {
         `).join('')
       : '<tr><td colspan="4">No tienes préstamos registrados.</td></tr>';
 
+// Mostrar las solicitudes de préstamo del cliente.
+const solicitudesRows = document.getElementById('clientRequestRows');
+
+if (solicitudesRows) {
+  solicitudesRows.innerHTML = solicitudes.length
+    ? solicitudes.map(s => {
+        const estado = String(s.estado || '')
+          .trim()
+          .toUpperCase();
+
+        let etiqueta = estado;
+
+        if (estado === 'PENDIENTE') {
+          etiqueta = 'En revisión';
+        } else if (estado === 'APROBADA') {
+          etiqueta = 'Aprobada';
+        } else if (estado === 'RECHAZADA') {
+          etiqueta = 'Rechazada';
+        } else if (estado === 'PROCESANDO') {
+          etiqueta = 'En proceso';
+        }
+
+        return `
+          <tr>
+            <td>${escapar(s.fecha_solicitud)}</td>
+            <td>${dinero(s.importe_solicitado)}</td>
+            <td>${escapar(s.numero_cuotas)}</td>
+            <td>${escapar(etiqueta)}</td>
+            <td>${escapar(s.observacion || 'Sin observaciones')}</td>
+          </tr>
+        `;
+      }).join('')
+    : '<tr><td colspan="5">Todavía no tienes solicitudes de préstamo.</td></tr>';
+}
+
   document.getElementById('clientInstallmentRows').innerHTML =
     cuotas.length
       ? cuotas.map(c => `
