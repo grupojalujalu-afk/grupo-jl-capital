@@ -2289,7 +2289,7 @@ if (avatarCliente) {
   const cuotas = resultado.cuotas || [];
   console.log('CUOTAS RECIBIDAS DEL SERVIDOR:', cuotas);
   const pagos = resultado.pagos || [];
-
+  const solicitudes = resultado.solicitudes || [];
   const dinero = valor =>
     Number(valor || 0).toLocaleString('es-PE', {
       style: 'currency',
