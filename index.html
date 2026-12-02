@@ -821,6 +821,60 @@ async function aprobarSolicitudPrestamoUI(boton) {
   }
 }
 
+async function rechazarSolicitudPrestamoUI(solicitudId) {
+  const adminKey = window.jlcAdminKeySolicitudes;
+
+  if (!adminKey) {
+    toast('Primero vuelve a cargar las solicitudes.');
+    return;
+  }
+
+  const confirmar = confirm(
+    '¿Estás seguro de que deseas rechazar esta solicitud?'
+  );
+
+  if (!confirmar) return;
+
+  const observacion = prompt(
+    'Motivo del rechazo (opcional):',
+    'Solicitud rechazada por el administrador.'
+  );
+
+  if (observacion === null) return;
+
+  try {
+    const response = await fetch(JLC_APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain;charset=UTF-8'
+      },
+      body: JSON.stringify({
+        accion: 'rechazarSolicitudPrestamo',
+        adminKey: adminKey,
+        solicitud_id: solicitudId,
+        observacion: observacion
+      })
+    });
+
+    const texto = await response.text();
+    const resultado = JSON.parse(texto);
+
+    if (!response.ok || !resultado || resultado.ok !== true) {
+      throw new Error(
+        resultado?.mensaje || 'No se pudo rechazar la solicitud.'
+      );
+    }
+
+    toast('Solicitud rechazada correctamente.');
+
+    await cargarSolicitudesPrestamo(adminKey);
+
+  } catch (error) {
+    console.error('Error al rechazar solicitud:', error);
+    toast(error.message || 'Error al rechazar la solicitud.');
+  }
+}
+
 function setupReportesFinancieros() {
   const admin = document.getElementById('admin');
 
