@@ -734,6 +734,93 @@ resultadoDiv.onclick = async function(event) {
 }
 
 window.cargarSolicitudesPrestamo = cargarSolicitudesPrestamo;
+  
+async function aprobarSolicitudPrestamoUI(boton) {
+  const adminKey = window.jlcAdminKeySolicitudes;
+
+  if (!adminKey) {
+    toast('Primero vuelve a cargar las solicitudes.');
+    return;
+  }
+
+  const confirmar = confirm(
+    '¿Deseas aprobar esta solicitud y crear el préstamo?'
+  );
+
+  if (!confirmar) return;
+
+  const tasaTexto = prompt(
+    'Ingresa la tasa total del préstamo (%):',
+    '10'
+  );
+
+  if (tasaTexto === null) return;
+
+  const tasa = Number(tasaTexto);
+
+  if (!Number.isFinite(tasa) || tasa < 0 || tasa > 100) {
+    toast('La tasa debe estar entre 0 y 100.');
+    return;
+  }
+
+  const hoy = new Date();
+
+  const fechaLocal =
+    hoy.getFullYear() + '-' +
+    String(hoy.getMonth() + 1).padStart(2, '0') + '-' +
+    String(hoy.getDate()).padStart(2, '0');
+
+  const fechaInicio = prompt(
+    'Fecha de inicio (AAAA-MM-DD):',
+    fechaLocal
+  );
+
+  if (!fechaInicio) return;
+
+  try {
+    boton.disabled = true;
+    boton.textContent = 'Procesando...';
+
+    const response = await fetch(JLC_APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain;charset=UTF-8'
+      },
+      body: JSON.stringify({
+        accion: 'aprobarSolicitudPrestamo',
+        adminKey: adminKey,
+        prestamo: {
+          solicitud_id: boton.dataset.id,
+          dni: boton.dataset.dni,
+          capital: Number(boton.dataset.importe),
+          tasa: tasa,
+          numeroCuotas: Number(boton.dataset.cuotas),
+          fechaInicio: fechaInicio
+        }
+      })
+    });
+
+    const texto = await response.text();
+    const resultado = JSON.parse(texto);
+
+    if (!response.ok || !resultado || resultado.ok !== true) {
+      throw new Error(
+        resultado?.mensaje || 'No se pudo aprobar la solicitud.'
+      );
+    }
+
+    toast('Solicitud aprobada y préstamo creado correctamente.');
+
+    await cargarSolicitudesPrestamo(adminKey);
+
+  } catch (error) {
+    console.error('Error al aprobar solicitud:', error);
+    toast(error.message || 'Error al aprobar la solicitud.');
+    boton.disabled = false;
+    boton.textContent = 'Aprobar';
+  }
+}
+
 function setupReportesFinancieros() {
   const admin = document.getElementById('admin');
 
