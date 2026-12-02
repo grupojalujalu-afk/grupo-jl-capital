@@ -664,7 +664,30 @@ window.jlcAdminKeySolicitudes = adminKey;
                 ? new Date(solicitud.fecha_solicitud)
                     .toLocaleDateString('es-PE')
                 : 'No disponible';
+         const estado = String(solicitud.estado || '')
+  .trim()
+  .toUpperCase();
 
+const acciones = estado === 'PENDIENTE'
+  ? `
+    <button
+      type="button"
+      data-accion="aprobar"
+      data-id="${escapar(solicitud.solicitud_id)}"
+      data-dni="${escapar(solicitud.dni)}"
+      data-importe="${escapar(solicitud.importe_solicitado)}"
+      data-cuotas="${escapar(solicitud.numero_cuotas)}">
+      Aprobar
+    </button>
+
+    <button
+      type="button"
+      data-accion="rechazar"
+      data-id="${escapar(solicitud.solicitud_id)}">
+      Rechazar
+    </button>
+  `
+  : '—';
               return `
                 <tr>
                   <td>${escapar(solicitud.nombre)}</td>
