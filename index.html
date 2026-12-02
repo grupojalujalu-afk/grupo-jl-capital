@@ -616,7 +616,8 @@ window.cargarReportesFinancieros = cargarReportesFinancieros;
         resultado?.mensaje || 'No se pudieron cargar las solicitudes.'
       );
     }
-
+// Conservar la clave para las acciones administrativas.
+window.jlcAdminKeySolicitudes = adminKey;
     const escapar = valor =>
       String(valor ?? '').replace(/[&<>"']/g, caracter => ({
         '&': '&amp;',
