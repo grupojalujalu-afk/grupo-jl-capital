@@ -706,7 +706,22 @@ const acciones = estado === 'PENDIENTE'
     `;
 
     toast('Solicitudes cargadas correctamente.');
+// Conectar los botones de aprobar y rechazar.
+resultadoDiv.onclick = async function(event) {
+  const boton = event.target.closest('button[data-accion]');
 
+  if (!boton) return;
+
+  const solicitudId = boton.dataset.id;
+
+  if (boton.dataset.accion === 'aprobar') {
+    await aprobarSolicitudPrestamoUI(boton);
+  }
+
+  if (boton.dataset.accion === 'rechazar') {
+    await rechazarSolicitudPrestamoUI(solicitudId);
+  }
+};
   } catch (error) {
     console.error('Error al cargar solicitudes:', error);
 
