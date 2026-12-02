@@ -695,7 +695,8 @@ const acciones = estado === 'PENDIENTE'
                   <td>${dinero(solicitud.importe_solicitado)}</td>
                   <td>${escapar(solicitud.numero_cuotas)}</td>
                   <td>${escapar(fecha)}</td>
-                  <td>${escapar(solicitud.estado)}</td>
+                <td>${escapar(solicitud.estado)}</td>
+                <td>${acciones}</td>
                 </tr>
               `;
             }).join('')}
