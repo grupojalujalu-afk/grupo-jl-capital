@@ -2323,9 +2323,31 @@ if (tab === 'solicitar') {
 
   if (contenido) contenido.style.display = 'block';
 
-  if (tab !== 'resumen') {
-    toast(titles[tab][0] + ': sección de demostración. Los datos son ficticios.');
+ if (tab === 'prestamos') {
+  const seccionPrestamos = document.getElementById('clientLoanRows');
+
+  if (seccionPrestamos) {
+    seccionPrestamos.closest('.box').style.display = 'block';
   }
+
+  const seccionCuotas = document.getElementById('clientInstallmentRows');
+
+  if (seccionCuotas) {
+    seccionCuotas.closest('.box').style.display = 'block';
+  }
+
+  const seccionPagos = document.getElementById('clientPaymentRows');
+
+  if (seccionPagos) {
+    seccionPagos.closest('.box').style.display = 'block';
+  }
+
+  return;
+}
+
+if (tab !== 'resumen') {
+  toast(titles[tab][0] + ': sección de demostración. Los datos son ficticios.');
+}
 }
 
 async function cargarDatosPanelCliente() {
