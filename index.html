@@ -2323,24 +2323,18 @@ if (tab === 'solicitar') {
 
   if (contenido) contenido.style.display = 'block';
 
- if (tab === 'prestamos') {
-  const seccionPrestamos = document.getElementById('clientLoanRows');
+if (tab === 'prestamos') {
+  if (contenido) contenido.style.display = 'block';
 
-  if (seccionPrestamos) {
-    seccionPrestamos.closest('.box').style.display = 'block';
-  }
+  if (panel) panel.style.display = 'none';
 
-  const seccionCuotas = document.getElementById('clientInstallmentRows');
+  const prestamosBox = document.getElementById('clientLoansBox');
+  const cuotasBox = document.getElementById('clientInstallmentsBox');
+  const pagosBox = document.getElementById('clientPaymentsBox');
 
-  if (seccionCuotas) {
-    seccionCuotas.closest('.box').style.display = 'block';
-  }
-
-  const seccionPagos = document.getElementById('clientPaymentRows');
-
-  if (seccionPagos) {
-    seccionPagos.closest('.box').style.display = 'block';
-  }
+  if (prestamosBox) prestamosBox.style.display = 'block';
+  if (cuotasBox) cuotasBox.style.display = 'block';
+  if (pagosBox) pagosBox.style.display = 'block';
 
   return;
 }
