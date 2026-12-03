@@ -578,9 +578,19 @@ window.cargarReportesFinancieros = cargarReportesFinancieros;
       </button>
     </div>
 
-    <div id="resultadoSolicitudes" class="muted">
-      Pulsa actualizar solicitudes para consultar los registros.
-    </div>
+   
+<div class="kpis" style="margin:16px 0;">
+  <div class="kpi">
+    <span>Solicitudes pendientes</span>
+    <strong id="solicitudesPendientesCount">0</strong>
+    <small>Esperando revisión administrativa</small>
+  </div>
+</div>
+
+<div id="resultadoSolicitudes" class="muted">
+  Pulsa actualizar solicitudes para consultar los registros.
+</div>
+
   `;
 
   const reportes = document.getElementById('reportesFinancieros');
