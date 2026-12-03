@@ -650,6 +650,21 @@ window.cargarReportesFinancieros = cargarReportesFinancieros;
     }
 // Conservar la clave para las acciones administrativas.
 window.jlcAdminKeySolicitudes = adminKey;
+    const listaSolicitudes = Array.isArray(resultado.solicitudes)
+  ? resultado.solicitudes
+  : [];
+
+const solicitudesPendientes = listaSolicitudes.filter(s =>
+  String(s.estado || '').trim().toUpperCase() === 'PENDIENTE'
+).length;
+
+const contadorSolicitudes = document.getElementById(
+  'solicitudesPendientesCount'
+);
+
+if (contadorSolicitudes) {
+  contadorSolicitudes.textContent = solicitudesPendientes;
+}
     const escapar = valor =>
       String(valor ?? '').replace(/[&<>"']/g, caracter => ({
         '&': '&amp;',
