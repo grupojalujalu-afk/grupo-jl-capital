@@ -781,7 +781,18 @@ resultadoDiv.onclick = async function(event) {
 }
 
 window.cargarSolicitudesPrestamo = cargarSolicitudesPrestamo;
-  
+  // Actualizar solicitudes automáticamente cada 30 segundos.
+if (window.jlcIntervaloSolicitudes) {
+  clearInterval(window.jlcIntervaloSolicitudes);
+}
+
+window.jlcIntervaloSolicitudes = setInterval(() => {
+  const adminKey = window.jlcAdminKeySolicitudes;
+
+  if (adminKey) {
+    cargarSolicitudesPrestamoSilencioso(adminKey);
+  }
+}, 30000);
 async function aprobarSolicitudPrestamoUI(boton) {
   const adminKey = window.jlcAdminKeySolicitudes;
 
