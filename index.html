@@ -793,6 +793,44 @@ window.jlcIntervaloSolicitudes = setInterval(() => {
     cargarSolicitudesPrestamoSilencioso(adminKey);
   }
 }, 30000);
+  async function cargarSolicitudesPrestamoSilencioso(adminKey) {
+  try {
+    const response = await fetch(JLC_APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain;charset=UTF-8'
+      },
+      body: JSON.stringify({
+        accion: 'listarSolicitudesPrestamo',
+        adminKey: adminKey
+      })
+    });
+
+    const resultado = await response.json();
+
+    if (!response.ok || !resultado || resultado.ok !== true) {
+      return;
+    }
+
+    const solicitudes = Array.isArray(resultado.solicitudes)
+      ? resultado.solicitudes
+      : [];
+
+    const pendientes = solicitudes.filter(s =>
+      String(s.estado || '').trim().toUpperCase() === 'PENDIENTE'
+    ).length;
+
+    const contador = document.getElementById(
+      'solicitudesPendientesCount'
+    );
+
+    if (contador) {
+      contador.textContent = pendientes;
+    }
+  } catch (error) {
+    console.error('Error en actualización automática:', error);
+  }
+}
 async function aprobarSolicitudPrestamoUI(boton) {
   const adminKey = window.jlcAdminKeySolicitudes;
 
