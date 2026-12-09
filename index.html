@@ -2642,7 +2642,78 @@ if (avatarCliente) {
       style: 'currency',
       currency: 'PEN'
     });
+  // Unificar todos los movimientos del cliente.
+  const movimientosGenerales = [];
 
+  const mapaCuotas = new Map(
+    cuotas.map(c => [String(c.cuota_id), c])
+  );
+
+  prestamos.forEach(p => {
+    movimientosGenerales.push({
+      fecha: p.fecha_inicio,
+      tipo: 'PRÉSTAMO',
+      importe: Number(p.capital || 0),
+      referencia: 'Préstamo recibido'
+    });
+  });
+
+  pagos.forEach(p => {
+    const cuota = mapaCuotas.get(String(p.cuota_id));
+
+    movimientosGenerales.push({
+      fecha: p.fecha,
+      tipo: 'PAGO DE CUOTA',
+      importe: Number(p.importe || 0),
+      referencia: cuota
+        ? 'Cuota ' + cuota.numero
+        : 'Pago de préstamo'
+    });
+  });
+
+  ahorros.forEach(a => {
+    movimientosGenerales.push({
+      fecha: a.fecha,
+      tipo: a.tipo,
+      importe: Number(a.importe || 0),
+      referencia: a.referencia || 'Movimiento de ahorro'
+    });
+  });
+
+  // Ordenar del movimiento más reciente al más antiguo.
+  const convertirFechaMovimiento = valor => {
+    const fecha = String(valor || '').trim();
+
+    const formatoISO = fecha.match(/^(\d{4})-(\d{2})-(\d{2})/);
+
+    if (formatoISO) {
+      return new Date(
+        Number(formatoISO[1]),
+        Number(formatoISO[2]) - 1,
+        Number(formatoISO[3])
+      ).getTime();
+    }
+
+    const formatoPE = fecha.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+
+    if (formatoPE) {
+      return new Date(
+        Number(formatoPE[3]),
+        Number(formatoPE[2]) - 1,
+        Number(formatoPE[1])
+      ).getTime();
+    }
+
+    const tiempo = new Date(fecha).getTime();
+    return Number.isFinite(tiempo) ? tiempo : 0;
+  };
+
+  movimientosGenerales.sort((a, b) =>
+    convertirFechaMovimiento(b.fecha) -
+    convertirFechaMovimiento(a.fecha)
+  );
+
+  window.jlcMovimientos = movimientosGenerales;
   const escapar = valor =>
     String(valor ?? '').replace(/[&<>"']/g, caracter => ({
       '&': '&amp;',
