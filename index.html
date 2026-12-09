@@ -2413,6 +2413,8 @@ if (avatarCliente) {
   const solicitudes = resultado.solicitudes || [];
   const ahorros = resultado.ahorros || [];
   const saldoAhorro = Number(resultado.saldoAhorro || 0);
+  window.jlcAhorros = ahorros;
+  window.jlcSaldoAhorro = saldoAhorro;
   const dinero = valor =>
     Number(valor || 0).toLocaleString('es-PE', {
       style: 'currency',
