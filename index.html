@@ -1543,6 +1543,74 @@ async function cargarAlertasVencimiento(claveExistente) {
         </button>
 
       </form>
+      
+      <hr style="margin:20px 0">
+
+      <h3>Administrar inversiones de clientes</h3>
+
+      <p class="muted" style="margin:5px 0 12px">
+        Registra aportes de capital, ganancias y retiros.
+      </p>
+
+      <form id="adminInvestmentForm">
+
+        <label class="field">
+          <span>ID del cliente</span>
+          <input
+            id="adminInvestmentClientId"
+            required
+            placeholder="Pega el cliente_id"
+          >
+        </label>
+
+        <label class="field">
+          <span>Tipo de movimiento</span>
+          <select id="adminInvestmentType" required>
+            <option value="INVERSION">Nueva inversión</option>
+            <option value="GANANCIA">Registrar ganancia</option>
+            <option value="RETIRO">Retirar capital</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Capital</span>
+          <input
+            id="adminInvestmentCapital"
+            type="number"
+            min="0"
+            step="0.01"
+            value="0"
+            required
+          >
+        </label>
+
+        <label class="field">
+          <span>Ganancia</span>
+          <input
+            id="adminInvestmentProfit"
+            type="number"
+            min="0"
+            step="0.01"
+            value="0"
+            required
+          >
+        </label>
+
+        <label class="field">
+          <span>Referencia</span>
+          <input
+            id="adminInvestmentReference"
+            maxlength="150"
+            placeholder="Ej. Inversión inicial"
+          >
+        </label>
+
+        <button class="primary" type="submit">
+          Registrar movimiento de inversión
+        </button>
+
+      </form>
+
     </div>
   <div class="box" style="margin-top:18px">
     <h3>Historial de operaciones y auditoría</h3>
