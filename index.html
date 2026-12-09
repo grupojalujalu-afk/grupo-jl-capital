@@ -2411,6 +2411,8 @@ if (avatarCliente) {
   console.log('CUOTAS RECIBIDAS DEL SERVIDOR:', cuotas);
   const pagos = resultado.pagos || [];
   const solicitudes = resultado.solicitudes || [];
+  const ahorros = resultado.ahorros || [];
+  const saldoAhorro = Number(resultado.saldoAhorro || 0);
   const dinero = valor =>
     Number(valor || 0).toLocaleString('es-PE', {
       style: 'currency',
