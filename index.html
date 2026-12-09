@@ -2323,14 +2323,23 @@ if (tab === 'solicitar') {
 
   if (contenido) contenido.style.display = 'block';
 
-if (tab === 'prestamos') {
+if (tab === 'prestamos' || tab === 'resumen') {
   if (contenido) contenido.style.display = 'block';
-
   if (panel) panel.style.display = 'none';
+
+  const indicadores = document.getElementById('clientSummaryKpis');
+  const solicitudes = document.getElementById('clientRequestsBox');
+  const aviso = document.getElementById('clientLoansNotice');
 
   const prestamosBox = document.getElementById('clientLoansBox');
   const cuotasBox = document.getElementById('clientInstallmentsBox');
   const pagosBox = document.getElementById('clientPaymentsBox');
+
+  const mostrarResumen = tab === 'resumen';
+
+  if (indicadores) indicadores.style.display = mostrarResumen ? 'grid' : 'none';
+  if (solicitudes) solicitudes.style.display = mostrarResumen ? 'block' : 'none';
+  if (aviso) aviso.style.display = mostrarResumen ? 'block' : 'none';
 
   if (prestamosBox) prestamosBox.style.display = 'block';
   if (cuotasBox) cuotasBox.style.display = 'block';
