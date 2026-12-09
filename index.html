@@ -355,8 +355,9 @@ async function showView(id){
         behavior:'smooth'
       });
 
-      await window.cargarPrestamosGuardados(entered);
-window.jlcAdminKey = entered;
+     window.jlcAdminKey = entered;
+
+await window.cargarPrestamosGuardados(entered);
       return;
 
     }catch(error){
