@@ -1713,6 +1713,84 @@ async function cargarAlertasVencimiento(claveExistente) {
     boton.textContent = textoOriginal;
   }
 });
+    
+panel.querySelector('#adminInvestmentForm')
+.addEventListener('submit', async event => {
+  event.preventDefault();
+
+  const clienteId = document.getElementById('adminInvestmentClientId').value.trim();
+  const tipo = document.getElementById('adminInvestmentType').value;
+  const capital = Number(document.getElementById('adminInvestmentCapital').value);
+  const ganancia = Number(document.getElementById('adminInvestmentProfit').value);
+  const referencia = document.getElementById('adminInvestmentReference').value.trim();
+
+  if (!clienteId) {
+    toast('Introduce el ID del cliente.');
+    return;
+  }
+
+  if (
+    (tipo === 'INVERSION' && (capital <= 0 || ganancia !== 0)) ||
+    (tipo === 'GANANCIA' && (ganancia <= 0 || capital !== 0)) ||
+    (tipo === 'RETIRO' && (capital <= 0 || ganancia !== 0))
+  ) {
+    toast('Revisa los importes según el tipo de movimiento.');
+    return;
+  }
+
+  const adminKey = prompt('Introduce tu clave administrativa:');
+
+  if (!adminKey) {
+    toast('Operación cancelada.');
+    return;
+  }
+
+  const formulario = event.currentTarget;
+  const boton = formulario.querySelector('button[type="submit"]');
+  const textoOriginal = boton.textContent;
+
+  boton.disabled = true;
+  boton.textContent = 'Registrando inversión...';
+
+  try {
+    const response = await fetch(JLC_APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain;charset=UTF-8'
+      },
+      body: JSON.stringify({
+        accion: 'registrarMovimientoInversion',
+        adminKey: adminKey,
+        movimiento: {
+          cliente_id: clienteId,
+          tipo: tipo,
+          capital: capital,
+          ganancia: ganancia,
+          referencia: referencia
+        }
+      })
+    });
+
+    const resultado = await response.json();
+
+    if (!resultado || resultado.ok !== true) {
+      toast(resultado?.mensaje || 'No se pudo registrar la inversión.');
+      return;
+    }
+
+    formulario.reset();
+    toast(resultado.mensaje);
+
+  } catch (error) {
+    console.error('Error al registrar inversión:', error);
+    toast('Error de conexión al registrar la inversión.');
+
+  } finally {
+    boton.disabled = false;
+    boton.textContent = textoOriginal;
+  }
+});
+
   panel.querySelector('#loadAuditHistory')
   .addEventListener('click', () => {
     cargarHistorialAuditoria();
