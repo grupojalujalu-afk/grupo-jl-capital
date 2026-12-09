@@ -2318,7 +2318,101 @@ if (tab === 'solicitar') {
     panel.style.display = 'block';
     return;
   }
+  // PANTALLA MI AHORRO
+  if (tab === 'ahorro') {
+    if (contenido) contenido.style.display = 'none';
 
+    if (!panel) {
+      panel = document.createElement('div');
+      panel.id = 'clientAccountPanel';
+      contenido.insertAdjacentElement('afterend', panel);
+    }
+
+    const movimientos = window.jlcAhorros || [];
+
+    const saldo = Number(window.jlcSaldoAhorro || 0);
+
+    const depositos = movimientos
+      .filter(m => m.tipo === 'DEPOSITO')
+      .reduce((total, m) => total + Number(m.importe || 0), 0);
+
+    const retiros = movimientos
+      .filter(m => m.tipo === 'RETIRO')
+      .reduce((total, m) => total + Number(m.importe || 0), 0);
+
+    const dineroAhorro = valor =>
+      Number(valor || 0).toLocaleString('es-PE', {
+        style: 'currency',
+        currency: 'PEN'
+      });
+
+    const escaparAhorro = valor =>
+      String(valor ?? '').replace(/[&<>"']/g, caracter => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[caracter]);
+
+    panel.innerHTML = `
+      <div class="box">
+        <h3>Mi ahorro</h3>
+
+        <div class="kpis">
+          <div class="kpi">
+            <span>Saldo disponible</span>
+            <strong>${dineroAhorro(saldo)}</strong>
+          </div>
+
+          <div class="kpi">
+            <span>Total depositado</span>
+            <strong>${dineroAhorro(depositos)}</strong>
+          </div>
+
+          <div class="kpi">
+            <span>Total retirado</span>
+            <strong>${dineroAhorro(retiros)}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="box" style="margin-top:16px">
+        <h3>Historial de ahorro</h3>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Movimiento</th>
+                <th>Importe</th>
+                <th>Referencia</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              ${
+                movimientos.length
+                  ? movimientos.map(m => `
+                    <tr>
+                      <td>${escaparAhorro(m.fecha)}</td>
+                      <td>${escaparAhorro(m.tipo)}</td>
+                      <td>${dineroAhorro(m.importe)}</td>
+                      <td>${escaparAhorro(m.referencia)}</td>
+                    </tr>
+                  `).join('')
+                  : '<tr><td colspan="4">Todavía no tienes movimientos de ahorro.</td></tr>'
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    panel.style.display = 'block';
+    return;
+  }
   if (panel) panel.style.display = 'none';
 
   if (contenido) contenido.style.display = 'block';
