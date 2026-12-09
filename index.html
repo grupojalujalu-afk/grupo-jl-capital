@@ -1711,7 +1711,62 @@ async function cargarAlertasVencimiento(claveExistente) {
     boton.textContent = textoOriginal;
   }
 });
-    
+  
+// Cargar clientes activos en el selector de inversiones.
+async function cargarClientesInversion() {
+  const selector = document.getElementById('adminInvestmentClientId');
+
+  if (!selector) return;
+
+  const adminKey = prompt('Introduce tu clave administrativa para cargar los clientes.');
+
+  if (!adminKey) {
+    toast('No se cargaron los clientes.');
+    return;
+  }
+
+  selector.innerHTML = '<option value="">Cargando clientes...</option>';
+
+  try {
+    const response = await fetch(JLC_APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain;charset=UTF-8'
+      },
+      body: JSON.stringify({
+        accion: 'listarClientes',
+        adminKey: adminKey
+      })
+    });
+
+    const resultado = await response.json();
+
+    if (!resultado || resultado.ok !== true) {
+      selector.innerHTML = '<option value="">No se pudieron cargar los clientes</option>';
+      toast(resultado?.mensaje || 'Error al consultar clientes.');
+      return;
+    }
+
+    selector.innerHTML = '<option value="">Selecciona un cliente</option>';
+
+    resultado.clientes.forEach(cliente => {
+      const opcion = document.createElement('option');
+      opcion.value = cliente.cliente_id;
+      opcion.textContent = cliente.nombre;
+      selector.appendChild(opcion);
+    });
+
+    toast('Clientes cargados correctamente.');
+
+  } catch (error) {
+    console.error('Error al cargar clientes:', error);
+    selector.innerHTML = '<option value="">Error al cargar clientes</option>';
+    toast('Error de conexión al consultar clientes.');
+  }
+}
+
+cargarClientesInversion();
+  
 panel.querySelector('#adminInvestmentForm')
 .addEventListener('submit', async event => {
   event.preventDefault();
