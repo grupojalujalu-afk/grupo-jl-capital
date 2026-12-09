@@ -2702,6 +2702,16 @@ if (avatarCliente) {
   const pagos = resultado.pagos || [];
   const solicitudes = resultado.solicitudes || [];
   const ahorros = resultado.ahorros || [];
+  const inversiones = resultado.inversiones || [];
+
+const capitalInvertido = Number(resultado.capitalInvertido || 0);
+const gananciasInversion = Number(resultado.gananciasInversion || 0);
+const saldoInversion = Number(resultado.saldoInversion || 0);
+
+window.jlcInversiones = inversiones;
+window.jlcCapitalInvertido = capitalInvertido;
+window.jlcGananciasInversion = gananciasInversion;
+window.jlcSaldoInversion = saldoInversion;
   const saldoAhorro = Number(resultado.saldoAhorro || 0);
   window.jlcAhorros = ahorros;
   window.jlcSaldoAhorro = saldoAhorro;
