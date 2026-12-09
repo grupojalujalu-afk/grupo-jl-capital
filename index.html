@@ -2782,6 +2782,13 @@ if (avatarCliente) {
   );
 
   window.jlcMovimientos = movimientosGenerales;
+  console.log('VERIFICACIÓN DEL HISTORIAL:', {
+  prestamos: prestamos.length,
+  cuotas: cuotas.length,
+  pagos: pagos.length,
+  ahorros: ahorros.length,
+  movimientosGenerales: movimientosGenerales
+});
   const escapar = valor =>
     String(valor ?? '').replace(/[&<>"']/g, caracter => ({
       '&': '&amp;',
