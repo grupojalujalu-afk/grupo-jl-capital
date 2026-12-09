@@ -2440,6 +2440,97 @@ if (tab === 'solicitar') {
     panel.style.display = 'block';
     return;
   }
+  // PANTALLA MIS INVERSIONES
+if (tab === 'inversiones') {
+  if (contenido) contenido.style.display = 'none';
+
+  if (!panel) {
+    panel = document.createElement('div');
+    panel.id = 'clientAccountPanel';
+    contenido.insertAdjacentElement('afterend', panel);
+  }
+
+  const inversiones = window.jlcInversiones || [];
+  const capital = Number(window.jlcCapitalInvertido || 0);
+  const ganancias = Number(window.jlcGananciasInversion || 0);
+  const saldo = Number(window.jlcSaldoInversion || 0);
+
+  const dineroInversion = valor =>
+    Number(valor || 0).toLocaleString('es-PE', {
+      style: 'currency',
+      currency: 'PEN'
+    });
+
+  const escaparInversion = valor =>
+    String(valor ?? '').replace(/[&<>"']/g, caracter => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[caracter]);
+
+  panel.innerHTML = `
+    <div class="box">
+      <h3>Mis inversiones</h3>
+      <p class="muted">Consulta el capital invertido y las ganancias registradas.</p>
+
+      <div class="kpis">
+        <div class="kpi">
+          <span>Capital invertido</span>
+          <strong>${dineroInversion(capital)}</strong>
+        </div>
+
+        <div class="kpi">
+          <span>Ganancias generadas</span>
+          <strong>${dineroInversion(ganancias)}</strong>
+        </div>
+
+        <div class="kpi">
+          <span>Saldo total</span>
+          <strong>${dineroInversion(saldo)}</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" style="margin-top:16px">
+      <h3>Historial de inversiones</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Movimiento</th>
+              <th>Capital</th>
+              <th>Ganancia</th>
+              <th>Referencia</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            ${
+              inversiones.length
+                ? inversiones.map(i => `
+                  <tr>
+                    <td>${escaparInversion(i.fecha)}</td>
+                    <td>${escaparInversion(i.tipo)}</td>
+                    <td>${dineroInversion(i.capital)}</td>
+                    <td>${dineroInversion(i.ganancia)}</td>
+                    <td>${escaparInversion(i.referencia)}</td>
+                  </tr>
+                `).join('')
+                : '<tr><td colspan="5">Todavía no tienes inversiones registradas.</td></tr>'
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  panel.style.display = 'block';
+  return;
+}
   // PANTALLA MI AHORRO
   if (tab === 'ahorro') {
     if (contenido) contenido.style.display = 'none';
