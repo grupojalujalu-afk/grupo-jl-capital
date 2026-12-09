@@ -1554,14 +1554,12 @@ async function cargarAlertasVencimiento(claveExistente) {
 
       <form id="adminInvestmentForm">
 
-        <label class="field">
-          <span>ID del cliente</span>
-          <input
-            id="adminInvestmentClientId"
-            required
-            placeholder="Pega el cliente_id"
-          >
-        </label>
+       <label class="field">
+  <span>Seleccionar cliente</span>
+  <select id="adminInvestmentClientId" required>
+    <option value="">Selecciona un cliente</option>
+  </select>
+</label>
 
         <label class="field">
           <span>Tipo de movimiento</span>
