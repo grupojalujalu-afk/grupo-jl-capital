@@ -2546,7 +2546,7 @@ if (tab === 'solicitar') {
     }
 
     const movimientos = window.jlcMovimientos || [];
-
+console.log('MOVIMIENTOS QUE RECIBE LA PANTALLA:', movimientos);
     const dineroMovimientos = valor =>
       Number(valor || 0).toLocaleString('es-PE', {
         style: 'currency',
