@@ -2442,7 +2442,13 @@ if (tab === 'prestamos' || tab === 'resumen') {
   return;
 }
 
-if (tab !== 'resumen') {
+if (
+  tab !== 'resumen' &&
+  tab !== 'prestamos' &&
+  tab !== 'ahorro' &&
+  tab !== 'cuenta' &&
+  tab !== 'solicitar'
+) {
   toast(titles[tab][0] + ': sección de demostración. Los datos son ficticios.');
 }
 }
