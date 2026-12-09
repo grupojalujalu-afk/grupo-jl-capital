@@ -1741,7 +1741,7 @@ async function cargarClientesInversion() {
     });
 
     const resultado = await response.json();
-
+console.log('RESPUESTA DEL SERVIDOR AL LISTAR CLIENTES:', resultado);
     if (!resultado || resultado.ok !== true) {
       selector.innerHTML = '<option value="">No se pudieron cargar los clientes</option>';
       toast(resultado?.mensaje || 'Error al consultar clientes.');
