@@ -1491,7 +1491,59 @@ async function cargarAlertasVencimiento(claveExistente) {
   <div class="notice">
     Los préstamos y pagos se registran en Google Sheets. La operación se confirma cuando el servidor responde correctamente.
   </div>
-  
+      <div class="box">
+      <h3>Administrar ahorros de clientes</h3>
+
+      <p class="muted" style="margin:5px 0 12px">
+        Registra depósitos y retiros en la cuenta de ahorro del cliente.
+      </p>
+
+      <form id="adminSavingsForm">
+
+        <label class="field">
+          <span>ID del cliente</span>
+          <input
+            id="adminSavingsClientId"
+            required
+            placeholder="Pega el cliente_id"
+          >
+        </label>
+
+        <label class="field">
+          <span>Tipo de movimiento</span>
+          <select id="adminSavingsType" required>
+            <option value="DEPOSITO">Depósito</option>
+            <option value="RETIRO">Retiro</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Importe (S/)</span>
+          <input
+            id="adminSavingsAmount"
+            type="number"
+            min="0.01"
+            step="0.01"
+            required
+            placeholder="Ej. 100.00"
+          >
+        </label>
+
+        <label class="field">
+          <span>Referencia</span>
+          <input
+            id="adminSavingsReference"
+            maxlength="150"
+            placeholder="Ej. Depósito en efectivo"
+          >
+        </label>
+
+        <button class="primary" type="submit">
+          Registrar movimiento de ahorro
+        </button>
+
+      </form>
+    </div>
   <div class="box" style="margin-top:18px">
     <h3>Historial de operaciones y auditoría</h3>
     <p class="muted" style="margin:5px 0 12px">
