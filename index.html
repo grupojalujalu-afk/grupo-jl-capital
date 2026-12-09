@@ -2535,6 +2535,74 @@ if (tab === 'solicitar') {
     panel.style.display = 'block';
     return;
   }
+    // PANTALLA DE MOVIMIENTOS GENERALES
+  if (tab === 'movimientos') {
+    if (contenido) contenido.style.display = 'none';
+
+    if (!panel) {
+      panel = document.createElement('div');
+      panel.id = 'clientAccountPanel';
+      contenido.insertAdjacentElement('afterend', panel);
+    }
+
+    const movimientos = window.jlcMovimientos || [];
+
+    const dineroMovimientos = valor =>
+      Number(valor || 0).toLocaleString('es-PE', {
+        style: 'currency',
+        currency: 'PEN'
+      });
+
+    const escaparMovimiento = valor =>
+      String(valor ?? '').replace(/[&<>"']/g, caracter => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[caracter]);
+
+    panel.innerHTML = `
+      <div class="box">
+        <h3>Mis movimientos</h3>
+
+        <p class="muted" style="margin:5px 0 15px">
+          Consulta el historial de tus operaciones financieras.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Movimiento</th>
+                <th>Importe</th>
+                <th>Referencia</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              ${
+                movimientos.length
+                  ? movimientos.map(m => `
+                    <tr>
+                      <td>${escaparMovimiento(m.fecha)}</td>
+                      <td>${escaparMovimiento(m.tipo)}</td>
+                      <td>${dineroMovimientos(m.importe)}</td>
+                      <td>${escaparMovimiento(m.referencia)}</td>
+                    </tr>
+                  `).join('')
+                  : '<tr><td colspan="4">Todavía no tienes movimientos registrados.</td></tr>'
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    panel.style.display = 'block';
+    return;
+  }
   if (panel) panel.style.display = 'none';
 
   if (contenido) contenido.style.display = 'block';
