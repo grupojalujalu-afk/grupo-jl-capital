@@ -1719,7 +1719,7 @@ async function cargarClientesInversion() {
 
   if (!selector) return;
 
-  const adminKey = prompt('Introduce tu clave administrativa para cargar los clientes.');
+  const adminKey = window.jlcAdminKey || '';
 
   if (!adminKey) {
     toast('No se cargaron los clientes.');
