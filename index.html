@@ -1715,6 +1715,7 @@ async function cargarAlertasVencimiento(claveExistente) {
 // Cargar clientes activos en el selector de inversiones.
 async function cargarClientesInversion() {
   const selector = document.getElementById('adminInvestmentClientId');
+  console.log('SELECTOR DE CLIENTES:', selector);
 
   if (!selector) return;
 
