@@ -1575,6 +1575,76 @@ async function cargarAlertasVencimiento(claveExistente) {
   </div>
 
 `;
+    panel.querySelector('#adminSavingsForm')
+.addEventListener('submit', async event => {
+  event.preventDefault();
+
+  const clienteId = document.getElementById('adminSavingsClientId').value.trim();
+  const tipo = document.getElementById('adminSavingsType').value;
+  const importe = Number(document.getElementById('adminSavingsAmount').value);
+  const referencia = document.getElementById('adminSavingsReference').value.trim();
+
+  if (!clienteId || !Number.isFinite(importe) || importe <= 0) {
+    toast('Completa los datos correctamente.');
+    return;
+  }
+
+  const adminKey = prompt('Introduce tu clave administrativa:');
+
+  if (!adminKey) {
+    toast('Operación cancelada.');
+    return;
+  }
+
+  const formulario = event.currentTarget;
+  const boton = formulario.querySelector('button[type="submit"]');
+  const textoOriginal = boton.textContent;
+
+  boton.disabled = true;
+  boton.textContent = 'Registrando movimiento...';
+
+  try {
+    const response = await fetch(JLC_APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain;charset=UTF-8'
+      },
+      body: JSON.stringify({
+        accion: 'registrarMovimientoAhorro',
+        adminKey: adminKey,
+        movimiento: {
+          cliente_id: clienteId,
+          tipo: tipo,
+          importe: importe,
+          referencia: referencia
+        }
+      })
+    });
+
+    const resultado = await response.json();
+
+    if (!resultado || resultado.ok !== true) {
+      toast(resultado?.mensaje || 'No se pudo registrar el movimiento.');
+      return;
+    }
+
+    formulario.reset();
+
+    toast(
+      resultado.mensaje +
+      ' Nuevo saldo: ' +
+      money(resultado.saldoAhorro)
+    );
+
+  } catch (error) {
+    console.error('Error al registrar ahorro:', error);
+    toast('Error de conexión al registrar el movimiento.');
+
+  } finally {
+    boton.disabled = false;
+    boton.textContent = textoOriginal;
+  }
+});
   panel.querySelector('#loadAuditHistory')
   .addEventListener('click', () => {
     cargarHistorialAuditoria();
