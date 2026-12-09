@@ -1825,7 +1825,7 @@ panel.querySelector('#adminInvestmentForm')
     });
 
     const resultado = await response.json();
-
+console.log('RESPUESTA DE CLIENTES:', resultado);
     if (!resultado || resultado.ok !== true) {
       toast(resultado?.mensaje || 'No se pudo registrar la inversión.');
       return;
