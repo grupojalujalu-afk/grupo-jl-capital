@@ -1766,7 +1766,7 @@ console.log('RESPUESTA DEL SERVIDOR AL LISTAR CLIENTES:', resultado);
     toast('Error de conexión al consultar clientes.');
   }
 }
-  
+ window.cargarClientesInversion = cargarClientesInversion; 
 panel.querySelector('#adminInvestmentForm')
 .addEventListener('submit', async event => {
   event.preventDefault();
