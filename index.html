@@ -3354,7 +3354,22 @@ function cerrarSesionAdministrativa() {
 
   toast('Sesión administrativa cerrada.');
 }
+// Mostrar u ocultar la contraseña.
+function togglePasswordVisibility(boton) {
+  const campo = boton.parentElement.querySelector('input');
 
+  if (!campo) return;
+
+  if (campo.type === 'password') {
+    campo.type = 'text';
+    boton.textContent = '🙈';
+    boton.setAttribute('aria-label', 'Ocultar contraseña');
+  } else {
+    campo.type = 'password';
+    boton.textContent = '👁️';
+    boton.setAttribute('aria-label', 'Mostrar contraseña');
+  }
+}
 </script>
 <script>
 // Panel de preparación para operar con dinero real: informa requisitos sin simular conexiones inexistentes.
