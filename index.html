@@ -358,6 +358,9 @@ async function showView(id){
      window.jlcAdminKey = entered;
 
 await window.cargarPrestamosGuardados(entered);
+      if (typeof window.cargarClientesInversion === 'function') {
+  await window.cargarClientesInversion();
+}
       return;
 
     }catch(error){
