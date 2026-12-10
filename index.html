@@ -3386,7 +3386,25 @@ document.addEventListener('DOMContentLoaded',function(){
     login.querySelector('h2').textContent='Ingresa a tu cuenta';
     login.querySelector('.sub').textContent='Usa el DNI y la contraseña que te entregó el administrador de GRUPO J&L CAPITAL.';
     const form=login.querySelector('form');
-    form.innerHTML='<label class="field"><span>DNI (usuario)</span><input id="clientDniLogin" inputmode="numeric" autocomplete="username" maxlength="8" pattern="[0-9]{8}" required placeholder="Ingresa tu DNI de 8 dígitos"></label><label class="field"><span>Contraseña</span><input id="clientPasswordLogin" type="password" autocomplete="current-password" required minlength="12" placeholder="Contraseña asignada (mínimo 12 caracteres)"></label><button class="primary full" type="submit">Ingresar →</button>';
+    form.innerHTML='<label class="field"><span>DNI (usuario)</span><input id="clientDniLogin" inputmode="numeric" autocomplete="username" maxlength="8" pattern="[0-9]{8}" required placeholder="Ingresa tu DNI de 8 dígitos"></label><label class="field">
+  <span>Contraseña</span>
+  <div style="position:relative;">
+    <input id="clientPasswordLogin"
+      type="password"
+      autocomplete="current-password"
+      required
+      minlength="12"
+      placeholder="Contraseña asignada (mínimo 12 caracteres)"
+      style="padding-right:48px;">
+
+    <button type="button"
+      onclick="togglePasswordVisibility(this)"
+      aria-label="Mostrar contraseña"
+      style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:0;cursor:pointer;font-size:19px;padding:5px;">
+      👁️
+    </button>
+  </div>
+</label><button class="primary full" type="submit">Ingresar →</button>';
     form.onsubmit=async function(event){
       event.preventDefault();
       const dni=document.getElementById('clientDniLogin').value.trim();
