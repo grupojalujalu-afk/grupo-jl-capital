@@ -3328,7 +3328,32 @@ async function cerrarSesionPortalCliente() {
     alert(error.message || 'No se pudo cerrar la sesión en el servidor.');
   }
 }
+// Cerrar sesión administrativa.
+function cerrarSesionAdministrativa() {
+  const confirmar = confirm(
+    '¿Deseas cerrar la sesión administrativa?'
+  );
 
+  if (!confirmar) return;
+
+  // Detener la actualización automática de solicitudes.
+  if (window.jlcIntervaloSolicitudes) {
+    clearInterval(window.jlcIntervaloSolicitudes);
+    window.jlcIntervaloSolicitudes = null;
+  }
+
+  // Eliminar las claves administrativas de la memoria.
+  window.jlcAdminKey = '';
+  window.jlcAdminKeySolicitudes = '';
+
+  // Eliminar la marca de acceso administrativo.
+  sessionStorage.removeItem('jlcAdminVerified');
+
+  // Regresar a la pantalla principal.
+  showView('home');
+
+  toast('Sesión administrativa cerrada.');
+}
 
 </script>
 <script>
