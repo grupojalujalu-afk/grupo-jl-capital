@@ -167,7 +167,22 @@ footer { max-width:1200px; margin:0 auto; padding:20px clamp(20px,4vw,48px) 32px
   </div>
   <div class="disclaimer"><strong>Prototipo de demostración:</strong> los saldos, movimientos y productos que se muestran son ficticios. Este sitio no recibe dinero, no ejecuta transferencias ni confirma cuentas. Las operaciones reales requerirán sistemas seguros, verificación y revisión legal aplicable.</div>
 </section>
-<section class="view" id="login"><div class="auth-wrap"><div class="panel"><div class="eyebrow"><span class="dot"></span> Acceso de clientes</div><h2>Bienvenido de nuevo</h2><p class="sub">Ingresa a tu espacio financiero personal. Esta pantalla es una demostración y no valida credenciales reales.</p><form onsubmit="event.preventDefault();showView('dashboard');toast('Demo abierta: estás viendo datos ficticios, no una cuenta real.');"><label class="field"><span>Correo electrónico</span><input type="email" required placeholder="tu@correo.com"></label><label class="field"><span>Contraseña</span><input type="password" required minlength="4" placeholder="Ingresa tu contraseña"></label><button class="primary full" type="submit">Ingresar a la demo →</button></form><p class="small-note">¿Todavía no tienes una cuenta? <button class="text-button" onclick="showView('signup')">Solicítala aquí</button></p><div class="notice">En la versión real, las contraseñas se protegerán mediante un proveedor de autenticación seguro; nunca se guardarán en Google Sheets.</div></div></div></section>
+<section class="view" id="login"><div class="auth-wrap"><div class="panel"><div class="eyebrow"><span class="dot"></span> Acceso de clientes</div><h2>Bienvenido de nuevo</h2><p class="sub">Ingresa a tu espacio financiero personal. Esta pantalla es una demostración y no valida credenciales reales.</p><form onsubmit="event.preventDefault();showView('dashboard');toast('Demo abierta: estás viendo datos ficticios, no una cuenta real.');"><label class="field"><span>Correo electrónico</span><input type="email" required placeholder="tu@correo.com"></label><label class="field">
+  <span>Contraseña</span>
+  <div style="position:relative;">
+    <input type="password"
+      required
+      minlength="4"
+      placeholder="Ingresa tu contraseña"
+      style="padding-right:48px;">
+    <button type="button"
+      onclick="togglePasswordVisibility(this)"
+      aria-label="Mostrar contraseña"
+      style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:0;cursor:pointer;font-size:19px;padding:5px;">
+      👁️
+    </button>
+  </div>
+</label><button class="primary full" type="submit">Ingresar a la demo →</button></form><p class="small-note">¿Todavía no tienes una cuenta? <button class="text-button" onclick="showView('signup')">Solicítala aquí</button></p><div class="notice">En la versión real, las contraseñas se protegerán mediante un proveedor de autenticación seguro; nunca se guardarán en Google Sheets.</div></div></div></section>
 <section class="view" id="signup"><div class="auth-wrap"><div class="panel"><div class="eyebrow"><span class="dot"></span> Registro con aprobación</div><h2>Solicita tu cuenta</h2><p class="sub">Completa tus datos para enviar una solicitud de registro. El acceso deberá habilitarse después de la revisión del administrador.</p><form id="signupForm"><label class="field"><span>Nombres y apellidos</span><input id="fullName" required placeholder="Como figura en tu documento"></label><label class="field"><span>Correo electrónico</span><input id="email" type="email" required placeholder="tu@correo.com"></label><label class="field"><span>Teléfono de contacto</span><input id="phone" type="tel" required placeholder="Número de contacto"></label><label class="field"><span>Tipo de solicitud</span><select id="accountType" required><option value="">Selecciona una opción</option><option>Cuenta de cliente</option><option>Consulta sobre ahorro</option><option>Consulta sobre préstamos</option><option>Consulta sobre inversiones</option></select></label><button class="primary full" type="submit">Enviar solicitud →</button></form><p class="small-note">Enviar este formulario solo agrega una solicitud local a esta demo. No se envía a un servidor ni crea una cuenta real.</p><div class="notice">Por seguridad, no ingreses contraseñas, números completos de tarjetas ni datos bancarios en este prototipo.</div></div></div></section>
 <section class="view" id="dashboard">
   <div class="demo-switch"><strong>Modo de demostración</strong><span>Datos inventados · Sin operaciones reales</span><button class="secondary" onclick="showView('admin')">Abrir panel admin →</button></div>
