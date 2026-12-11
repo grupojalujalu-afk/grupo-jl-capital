@@ -3509,7 +3509,87 @@ try {
         addCreatedClient(dni,nombre,resultado.cliente_id||'');this.reset();toast('Cliente registrado en Google Sheets. Entrega la contraseña por un canal privado.');
       }catch(error){console.error('Error al registrar cliente:',error);toast('No se pudo leer la respuesta de Apps Script. Revisa el despliegue y la consola.');}
       finally{button.disabled=false;button.textContent=oldText;}
-    });
+       });
+
+    // Restablecer contraseña de un cliente.
+    document.getElementById('resetClientPasswordForm')
+      .addEventListener('submit', async function(event) {
+        event.preventDefault();
+
+        const dni = document.getElementById('resetClientDni').value.trim();
+        const nuevaPassword = document.getElementById('resetClientPassword').value;
+        const resultadoDiv = document.getElementById('resetClientPasswordResult');
+
+        if (!/^\d{8}$/.test(dni)) {
+          toast('Ingresa un DNI válido de 8 dígitos.');
+          return;
+        }
+
+        if (nuevaPassword.length < 12 || nuevaPassword.length > 128) {
+          toast('La contraseña debe tener entre 12 y 128 caracteres.');
+          return;
+        }
+
+        const confirmar = confirm(
+          '¿Confirmas que deseas cambiar la contraseña de este cliente? Sus sesiones anteriores se cerrarán.'
+        );
+
+        if (!confirmar) return;
+
+        const adminKey = prompt('Introduce tu clave administrativa:');
+
+        if (!adminKey) {
+          toast('Operación cancelada.');
+          return;
+        }
+
+        const boton = this.querySelector('button[type="submit"]');
+        const textoOriginal = boton.textContent;
+
+        boton.disabled = true;
+        boton.textContent = 'Restableciendo…';
+
+        try {
+          const response = await fetch(JLC_APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'text/plain;charset=UTF-8'
+            },
+            body: JSON.stringify({
+              accion: 'restablecerPasswordCliente',
+              adminKey: adminKey,
+              dni: dni,
+              nuevaPassword: nuevaPassword
+            })
+          });
+
+          if (!response.ok) {
+            throw new Error('Estado HTTP ' + response.status);
+          }
+
+          const resultado = await response.json();
+
+          resultadoDiv.style.display = 'block';
+          resultadoDiv.textContent = resultado.mensaje ||
+            'No se pudo completar la operación.';
+
+          if (!resultado || resultado.ok !== true) {
+            toast(resultadoDiv.textContent);
+            return;
+          }
+
+          this.reset();
+          toast('Contraseña restablecida correctamente.');
+
+        } catch (error) {
+          console.error('Error al restablecer contraseña:', error);
+          toast('No se pudo conectar con Apps Script.');
+        } finally {
+          boton.disabled = false;
+          boton.textContent = textoOriginal;
+        }
+      });
+
   }
   const readiness=document.getElementById('productionReadiness');
   if(readiness){const title=readiness.querySelector('h3');if(title)title.textContent='Conexión pendiente con Google Sheets';const copy=readiness.querySelector('p');if(copy)copy.textContent='Google Sheets será el registro central de clientes, préstamos, cuotas, pagos, capital, intereses y pagos al personal. Para habilitarlo falta configurar y desplegar un Google Apps Script con validación segura y permisos.';const cards=readiness.querySelectorAll('.feature');if(cards.length){cards[0].querySelector('h3').textContent='1. Google Sheets';cards[0].querySelector('p').textContent='Hojas separadas para clientes, préstamos, cuotas, pagos, capital, intereses y personal, con acceso restringido.';cards[1].querySelector('h3').textContent='2. Acceso seguro';cards[1].querySelector('p').textContent='DNI como usuario, contraseña verificada en el servidor y datos filtrados por la cuenta autenticada.';cards[2].querySelector('h3').textContent='3. Apps Script';cards[2].querySelector('p').textContent='Servicio intermedio para leer y guardar registros en Sheets sin exponer credenciales ni permisos de edición al navegador.';cards[3].querySelector('h3').textContent='4. Pruebas y privacidad';cards[3].querySelector('p').textContent='Validar permisos, registros de auditoría, copias de seguridad y tratamiento de datos personales en Perú.';}const notices=readiness.querySelectorAll('.disclaimer');if(notices.length)notices[0].innerHTML='<strong>Estado actual:</strong> esta versión organiza el flujo visual, pero aún no está conectada a Google Sheets ni ofrece autenticación real. No ingreses datos reales ni uses esta demo para administrar dinero.';const next=readiness.querySelector('.notice');if(next)next.innerHTML='<strong>Flujo definido:</strong> tú creas las cuentas, asignas DNI y contraseña inicial, registras los préstamos y controlas cuotas y pagos. Los clientes solo consultan su propia información; no se registran ni solicitan préstamos desde la web. La contraseña debe validarse de forma segura y nunca almacenarse en texto legible.';}
