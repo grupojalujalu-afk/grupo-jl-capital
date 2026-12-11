@@ -1884,7 +1884,11 @@ console.log('RESPUESTA DE CLIENTES:', resultado);
       toast(resultado?.mensaje || 'No se pudo registrar la inversión.');
       return;
     }
+inversionOperationId = null;
+inversionOperationSignature = null;
 
+sessionStorage.removeItem('jlcInvestmentOperationId');
+sessionStorage.removeItem('jlcInvestmentOperationSignature');
     formulario.reset();
     toast(resultado.mensaje);
 
