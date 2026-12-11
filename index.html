@@ -1666,6 +1666,11 @@ async function cargarAlertasVencimiento(claveExistente) {
   </div>
 
 `;
+    let ahorroOperationId =
+  sessionStorage.getItem('jlcSavingsOperationId') || null;
+
+let ahorroOperationSignature =
+  sessionStorage.getItem('jlcSavingsOperationSignature') || null;
     panel.querySelector('#adminSavingsForm')
 .addEventListener('submit', async event => {
   event.preventDefault();
