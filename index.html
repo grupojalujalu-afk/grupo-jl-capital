@@ -1826,7 +1826,31 @@ panel.querySelector('#adminInvestmentForm')
     toast('Operación cancelada.');
     return;
   }
+const firmaOperacion = JSON.stringify([
+  clienteId,
+  tipo,
+  capital,
+  ganancia,
+  referencia
+]);
 
+if (
+  !inversionOperationId ||
+  inversionOperationSignature !== firmaOperacion
+) {
+  inversionOperationId = crypto.randomUUID();
+  inversionOperationSignature = firmaOperacion;
+
+  sessionStorage.setItem(
+    'jlcInvestmentOperationId',
+    inversionOperationId
+  );
+
+  sessionStorage.setItem(
+    'jlcInvestmentOperationSignature',
+    inversionOperationSignature
+  );
+}
   const formulario = event.currentTarget;
   const boton = formulario.querySelector('button[type="submit"]');
   const textoOriginal = boton.textContent;
