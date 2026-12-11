@@ -1755,7 +1755,11 @@ if (
       ' Nuevo saldo: ' +
       money(resultado.saldoAhorro)
     );
+ahorroOperationId = null;
+ahorroOperationSignature = null;
 
+sessionStorage.removeItem('jlcSavingsOperationId');
+sessionStorage.removeItem('jlcSavingsOperationSignature');
   } catch (error) {
     console.error('Error al registrar ahorro:', error);
     toast('Error de conexión al registrar el movimiento.');
