@@ -1691,7 +1691,30 @@ let ahorroOperationSignature =
     toast('Operación cancelada.');
     return;
   }
+const firmaAhorro = JSON.stringify([
+  clienteId,
+  tipo,
+  importe,
+  referencia
+]);
 
+if (
+  !ahorroOperationId ||
+  ahorroOperationSignature !== firmaAhorro
+) {
+  ahorroOperationId = crypto.randomUUID();
+  ahorroOperationSignature = firmaAhorro;
+
+  sessionStorage.setItem(
+    'jlcSavingsOperationId',
+    ahorroOperationId
+  );
+
+  sessionStorage.setItem(
+    'jlcSavingsOperationSignature',
+    ahorroOperationSignature
+  );
+}
   const formulario = event.currentTarget;
   const boton = formulario.querySelector('button[type="submit"]');
   const textoOriginal = boton.textContent;
