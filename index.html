@@ -1791,6 +1791,11 @@ console.log('RESPUESTA DEL SERVIDOR AL LISTAR CLIENTES:', resultado);
   }
 }
  window.cargarClientesInversion = cargarClientesInversion; 
+    let inversionOperationId =
+  sessionStorage.getItem('jlcInvestmentOperationId') || null;
+
+let inversionOperationSignature =
+  sessionStorage.getItem('jlcInvestmentOperationSignature') || null;
 panel.querySelector('#adminInvestmentForm')
 .addEventListener('submit', async event => {
   event.preventDefault();
