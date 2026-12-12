@@ -2474,11 +2474,16 @@ if (
       }
 
       toast(
-        'Cuota pagada correctamente. Capital ingresado: ' +
-        money(Number(resultado.capital_ingresado))
-      );
+  resultado.mensaje ||
+  'Cuota pagada correctamente. Capital ingresado: ' +
+  money(Number(resultado.capital_ingresado))
+);
 
-      select.value = '';
+// Limpiar el identificador únicamente tras confirmar el pago.
+sessionStorage.removeItem('jlcQuotaPaymentOperationId');
+sessionStorage.removeItem('jlcQuotaPaymentOperationSignature');
+
+select.value = '';
 
      await cargarPrestamosGuardados(adminKey);
      await cargarCuotasPendientes(adminKey);
