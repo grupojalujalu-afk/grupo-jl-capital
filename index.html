@@ -2451,9 +2451,10 @@ if (
         body: JSON.stringify({
           accion: 'registrarPagoCuota',
           adminKey: adminKey,
-          pago: {
-            cuota_id: cuotaId
-          }
+         pago: {
+  cuota_id: cuotaId,
+  operacion_id: pagoCuotaOperationId
+}
         })
       });
 
