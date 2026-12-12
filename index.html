@@ -2179,7 +2179,7 @@ async function cargarCuotasPendientes(claveExistente) {
       option.value = cuota.id;
 
       option.textContent =
-        cuota.prestamo_id +
+        cuota.cliente_nombre +
         ' · Cuota ' + cuota.numero +
         ' · Vence: ' + cuota.vencimiento +
         ' · Importe: ' + money(Number(cuota.importe));
