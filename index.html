@@ -2406,6 +2406,31 @@ document.getElementById('capitalInstallmentPayment')
     }
 
     const cuotaSeleccionada = select.selectedOptions[0];
+    const firmaPagoCuota = cuotaId;
+
+let pagoCuotaOperationId =
+  sessionStorage.getItem('jlcQuotaPaymentOperationId') || null;
+
+let pagoCuotaOperationSignature =
+  sessionStorage.getItem('jlcQuotaPaymentOperationSignature') || null;
+
+if (
+  !pagoCuotaOperationId ||
+  pagoCuotaOperationSignature !== firmaPagoCuota
+) {
+  pagoCuotaOperationId = crypto.randomUUID();
+  pagoCuotaOperationSignature = firmaPagoCuota;
+
+  sessionStorage.setItem(
+    'jlcQuotaPaymentOperationId',
+    pagoCuotaOperationId
+  );
+
+  sessionStorage.setItem(
+    'jlcQuotaPaymentOperationSignature',
+    pagoCuotaOperationSignature
+  );
+}
     const boton = event.submitter;
 
     const adminKey = prompt('Ingresa la clave administrativa:');
