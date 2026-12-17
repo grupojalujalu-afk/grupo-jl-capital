@@ -1866,7 +1866,13 @@ panel.querySelector('#adminInvestmentForm')
   const capital = Number(document.getElementById('adminInvestmentCapital').value);
   const ganancia = Number(document.getElementById('adminInvestmentProfit').value);
   const referencia = document.getElementById('adminInvestmentReference').value.trim();
+  const concepto = document.getElementById('adminInvestmentConcept').value.trim();
 
+const tasa = Number(
+  document.getElementById('adminInvestmentRate').value
+);
+
+const periodicidad = document.getElementById('adminInvestmentPeriod').value;
   if (!clienteId) {
     toast('Introduce el ID del cliente.');
     return;
