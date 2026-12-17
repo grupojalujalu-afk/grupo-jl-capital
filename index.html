@@ -1877,7 +1877,22 @@ const periodicidad = document.getElementById('adminInvestmentPeriod').value;
     toast('Introduce el ID del cliente.');
     return;
   }
+if (tipo === 'INVERSION') {
+  if (!concepto) {
+    toast('Indica el concepto o lugar de inversión.');
+    return;
+  }
 
+  if (!Number.isFinite(tasa) || tasa <= 0) {
+    toast('Introduce un rendimiento mayor que cero.');
+    return;
+  }
+
+  if (!['ANUAL', 'MENSUAL'].includes(periodicidad)) {
+    toast('Selecciona si el rendimiento es ANUAL o MENSUAL.');
+    return;
+  }
+}
   if (
     (tipo === 'INVERSION' && (capital <= 0 || ganancia !== 0)) ||
     (tipo === 'GANANCIA' && (ganancia <= 0 || capital !== 0)) ||
