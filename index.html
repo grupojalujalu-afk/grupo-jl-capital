@@ -1594,7 +1594,35 @@ async function cargarAlertasVencimiento(claveExistente) {
             <option value="RETIRO">Retirar capital</option>
           </select>
         </label>
+<label class="field">
+  <span>Concepto / Lugar de inversión</span>
+  <input
+    id="adminInvestmentConcept"
+    type="text"
+    maxlength="150"
+    placeholder="Ej. Proyecto inmobiliario"
+  >
+</label>
 
+<label class="field">
+  <span>Rendimiento acordado (%)</span>
+  <input
+    id="adminInvestmentRate"
+    type="number"
+    min="0.01"
+    step="0.01"
+    placeholder="Ej. 15"
+  >
+</label>
+
+<label class="field">
+  <span>Periodicidad del rendimiento</span>
+  <select id="adminInvestmentPeriod">
+    <option value="">Selecciona la periodicidad</option>
+    <option value="ANUAL">ANUAL</option>
+    <option value="MENSUAL">MENSUAL</option>
+  </select>
+</label>
         <label class="field">
           <span>Capital</span>
           <input
