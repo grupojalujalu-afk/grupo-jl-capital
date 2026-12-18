@@ -2997,7 +2997,7 @@ setupSolicitudesPrestamo();
 })();
 function reviewRow(button,approved){const row=button.closest('tr');const state=row.querySelector('.status');state.textContent=approved?'Aprobada (demo)':'Rechazada (demo)';state.className='status '+(approved?'good':'bad');row.querySelector('.admin-actions').innerHTML='<span class="muted">Acción registrada localmente</span>';toast('Cambio de estado solo en la demo; no crea ni bloquea una cuenta real.');}
 
-function dashTab(button, tab) {
+async function dashTab(button, tab) {
   document.querySelectorAll('.side-link').forEach(b =>
     b.classList.remove('active')
   );
