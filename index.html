@@ -2072,6 +2072,76 @@ sessionStorage.removeItem('jlcInvestmentOperationSignature');
   }
 });
 
+  panel.querySelector('#adminOpportunityForm')
+    .addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const concepto = document.getElementById('adminOpportunityConcept').value.trim();
+      const descripcion = document.getElementById('adminOpportunityDescription').value.trim();
+      const tasa = Number(document.getElementById('adminOpportunityRate').value);
+      const periodicidad = document.getElementById('adminOpportunityPeriod').value;
+      const plazoMeses = Number(document.getElementById('adminOpportunityMonths').value);
+      const importeMinimo = Number(document.getElementById('adminOpportunityMinimum').value);
+
+      if (!concepto || !descripcion || tasa <= 0 ||
+          !['ANUAL', 'MENSUAL'].includes(periodicidad) ||
+          !Number.isInteger(plazoMeses) || plazoMeses <= 0 ||
+          importeMinimo <= 0) {
+        toast('Revisa los datos de la oportunidad.');
+        return;
+      }
+
+      const adminKey = prompt('Introduce tu clave administrativa:');
+
+      if (!adminKey) {
+        toast('Publicación cancelada.');
+        return;
+      }
+
+      const formulario = event.currentTarget;
+      const boton = formulario.querySelector('button[type="submit"]');
+      const textoOriginal = boton.textContent;
+
+      boton.disabled = true;
+      boton.textContent = 'Publicando oportunidad...';
+
+      try {
+        const response = await fetch(JLC_APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=UTF-8'
+          },
+          body: JSON.stringify({
+            accion: 'publicarOportunidadInversion',
+            adminKey: adminKey,
+            oportunidad: {
+              concepto: concepto,
+              descripcion: descripcion,
+              tasa: tasa,
+              periodicidad: periodicidad,
+              plazo_meses: plazoMeses,
+              importe_minimo: importeMinimo
+            }
+          })
+        });
+
+        const resultado = await response.json();
+
+        if (!resultado.ok) {
+          throw new Error(resultado.mensaje || 'No se pudo publicar.');
+        }
+
+        toast(resultado.mensaje || 'Oportunidad publicada correctamente.');
+        formulario.reset();
+
+      } catch (error) {
+        toast(error.message || 'Error al publicar la oportunidad.');
+      } finally {
+        boton.disabled = false;
+        boton.textContent = textoOriginal;
+      }
+    });
+
   panel.querySelector('#loadAuditHistory')
   .addEventListener('click', () => {
     cargarHistorialAuditoria();
