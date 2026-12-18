@@ -2174,6 +2174,54 @@ sessionStorage.removeItem('jlcInvestmentOperationSignature');
       }
     });
 
+async function responderSolicitudInversionUI(solicitudId, estado) {
+  const adminKey = prompt('Introduce tu clave administrativa:');
+
+  if (!adminKey) {
+    toast('Operación cancelada.');
+    return;
+  }
+
+  const respuesta = prompt(
+    estado === 'APROBADA'
+      ? 'Mensaje para el cliente (opcional):'
+      : 'Motivo del rechazo:'
+  );
+
+  if (respuesta === null) {
+    return;
+  }
+
+  try {
+    const response = await fetch(JLC_APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain;charset=UTF-8'
+      },
+      body: JSON.stringify({
+        accion: 'responderSolicitudInversionAdmin',
+        adminKey: adminKey,
+        solicitud_id: solicitudId,
+        estado: estado,
+        respuesta: respuesta
+      })
+    });
+
+    const resultado = await response.json();
+
+    if (!resultado.ok) {
+      throw new Error(resultado.mensaje || 'No se pudo actualizar la solicitud.');
+    }
+
+    toast(resultado.mensaje || 'Solicitud actualizada.');
+
+    panel.querySelector('#btnCargarSolicitudesInversion').click();
+
+  } catch (error) {
+    toast(error.message || 'Error al responder la solicitud.');
+  }
+}
+
   panel.querySelector('#loadAuditHistory')
   .addEventListener('click', () => {
     cargarHistorialAuditoria();
