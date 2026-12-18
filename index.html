@@ -3395,6 +3395,40 @@ if (tab === 'inversiones') {
           </table>
         </div>
       </div>
+      
+    <div class="box" style="margin-top:16px">
+      <h3>Oportunidades de inversión</h3>
+      <p class="muted">
+        Consulta las oportunidades publicadas y solicita participar.
+      </p>
+
+      <div id="clientInvestmentOpportunities">
+        <p class="muted">Cargando oportunidades...</p>
+      </div>
+    </div>
+
+    <div class="box" style="margin-top:16px">
+      <h3>Mis solicitudes de inversión</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Oportunidad</th>
+              <th>Importe solicitado</th>
+              <th>Estado</th>
+              <th>Respuesta</th>
+            </tr>
+          </thead>
+          <tbody id="clientInvestmentRequests">
+            <tr>
+              <td colspan="4">Cargando solicitudes...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
     `;
 
     panel.style.display = 'block';
