@@ -1956,12 +1956,11 @@ console.log('LONGITUD DEL ID:', inversionOperationId?.length);
           operacion_id: inversionOperationId,
           tipo: tipo,
           capital: capital,
-          ganancia: ganancia,
-          referencia: referencia
+                    ganancia: ganancia,
           referencia: referencia,
-concepto: tipo === 'INVERSION' ? concepto : '',
-tasa: tipo === 'INVERSION' ? tasa : '',
-periodicidad: tipo === 'INVERSION' ? periodicidad : ''
+          concepto: tipo === 'INVERSION' ? concepto : '',
+          tasa: tipo === 'INVERSION' ? tasa : '',
+          periodicidad: tipo === 'INVERSION' ? periodicidad : ''
         }
       })
     });
