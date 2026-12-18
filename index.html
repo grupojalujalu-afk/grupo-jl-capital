@@ -3499,6 +3499,210 @@ console.log('MOVIMIENTOS QUE RECIBE LA PANTALLA:', movimientos);
       </div>
     `;
 
+  const tokenInversion = sessionStorage.getItem('jlcClientToken');
+
+  const contenedorOportunidades = panel.querySelector(
+    '#clientInvestmentOpportunities'
+  );
+
+  const cuerpoSolicitudes = panel.querySelector(
+    '#clientInvestmentRequests'
+  );
+
+  let oportunidadesDisponibles = [];
+
+  async function cargarSolicitudesClienteInversion() {
+    try {
+      const respuesta = await fetch(JLC_APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=UTF-8'
+        },
+        body: JSON.stringify({
+          accion: 'obtenerSolicitudesInversionCliente',
+          token: tokenInversion
+        })
+      });
+
+      const resultado = await respuesta.json();
+
+      if (!resultado.ok) {
+        throw new Error(resultado.mensaje || 'No se pudieron cargar las solicitudes.');
+      }
+
+      cuerpoSolicitudes.replaceChildren();
+
+      if (!resultado.solicitudes.length) {
+        cuerpoSolicitudes.innerHTML =
+          '<tr><td colspan="4">Todavía no has enviado solicitudes.</td></tr>';
+        return;
+      }
+
+      resultado.solicitudes.forEach(solicitud => {
+        const fila = document.createElement('tr');
+
+        const oportunidad = oportunidadesDisponibles.find(
+          o => o.oportunidad_id === solicitud.oportunidad_id
+        );
+
+        [
+          oportunidad ? oportunidad.concepto : 'Oportunidad',
+          dineroInversion(solicitud.importe_solicitado),
+          solicitud.estado,
+          solicitud.respuesta_admin || 'Sin respuesta'
+        ].forEach(valor => {
+          const celda = document.createElement('td');
+          celda.textContent = valor;
+          fila.appendChild(celda);
+        });
+
+        cuerpoSolicitudes.appendChild(fila);
+      });
+
+    } catch (error) {
+      cuerpoSolicitudes.innerHTML =
+        '<tr><td colspan="4">No se pudieron cargar tus solicitudes.</td></tr>';
+      console.error(error);
+    }
+  }
+
+  if (!tokenInversion) {
+    contenedorOportunidades.textContent =
+      'Tu sesión ha expirado. Ingresa nuevamente.';
+  } else {
+    try {
+      const respuesta = await fetch(JLC_APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=UTF-8'
+        },
+        body: JSON.stringify({
+          accion: 'obtenerOportunidadesInversion',
+          token: tokenInversion
+        })
+      });
+
+      const resultado = await respuesta.json();
+
+      if (!resultado.ok) {
+        throw new Error(resultado.mensaje || 'No se pudieron cargar las oportunidades.');
+      }
+
+      oportunidadesDisponibles = resultado.oportunidades || [];
+
+      if (!oportunidadesDisponibles.length) {
+        contenedorOportunidades.textContent =
+          'Actualmente no hay oportunidades de inversión disponibles.';
+      } else {
+        contenedorOportunidades.innerHTML =
+          oportunidadesDisponibles.map((o, indice) => `
+            <div class="box" style="margin-top:12px">
+              <h4>${escaparInversion(o.concepto)}</h4>
+
+              <p>${escaparInversion(o.descripcion)}</p>
+
+              <p><strong>Rendimiento:</strong>
+                ${escaparInversion(o.tasa)} % ${escaparInversion(o.periodicidad)}
+              </p>
+
+              <p><strong>Plazo:</strong>
+                ${escaparInversion(o.plazo_meses)} meses
+              </p>
+
+              <p><strong>Importe mínimo:</strong>
+                ${dineroInversion(o.importe_minimo)}
+              </p>
+
+              <label class="field">
+                <span>¿Cuánto deseas invertir? (S/)</span>
+                <input
+                  type="number"
+                  min="${Number(o.importe_minimo)}"
+                  step="0.01"
+                  data-importe-oportunidad="${indice}"
+                  placeholder="Introduce el importe"
+                  required
+                >
+              </label>
+
+              <button
+                type="button"
+                class="primary btnSolicitarInversion"
+                data-opportunity-id="${escaparInversion(o.oportunidad_id)}"
+                data-opportunity-index="${indice}"
+              >
+                Quiero invertir
+              </button>
+            </div>
+          `).join('');
+
+        contenedorOportunidades
+          .querySelectorAll('.btnSolicitarInversion')
+          .forEach(boton => {
+            boton.addEventListener('click', async () => {
+              const indice = Number(boton.dataset.opportunityIndex);
+              const oportunidad = oportunidadesDisponibles[indice];
+
+              const campo = contenedorOportunidades.querySelector(
+                `[data-importe-oportunidad="${indice}"]`
+              );
+
+              const importe = Number(campo.value);
+
+              if (!Number.isFinite(importe) ||
+                  importe < Number(oportunidad.importe_minimo)) {
+                toast('El importe debe ser igual o superior al mínimo indicado.');
+                return;
+              }
+
+              boton.disabled = true;
+              boton.textContent = 'Enviando solicitud...';
+
+              try {
+                const respuesta = await fetch(JLC_APPS_SCRIPT_URL, {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'text/plain;charset=UTF-8'
+                  },
+                  body: JSON.stringify({
+                    accion: 'registrarSolicitudInversionCliente',
+                    token: tokenInversion,
+                    oportunidad_id: oportunidad.oportunidad_id,
+                    importe: importe
+                  })
+                });
+
+                const resultado = await respuesta.json();
+
+                if (!resultado.ok) {
+                  throw new Error(
+                    resultado.mensaje || 'No se pudo enviar la solicitud.'
+                  );
+                }
+
+                toast(resultado.mensaje || 'Solicitud enviada correctamente.');
+                campo.value = '';
+
+                await cargarSolicitudesClienteInversion();
+
+              } catch (error) {
+                toast(error.message || 'Error al enviar la solicitud.');
+              } finally {
+                boton.disabled = false;
+                boton.textContent = 'Quiero invertir';
+              }
+            });
+          });
+      }
+
+    } catch (error) {
+      contenedorOportunidades.textContent =
+        error.message || 'No se pudieron cargar las oportunidades.';
+    }
+
+    await cargarSolicitudesClienteInversion();
+  }
+
     panel.style.display = 'block';
     return;
   }
