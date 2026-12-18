@@ -1743,6 +1743,37 @@ async function cargarAlertasVencimiento(claveExistente) {
   </form>
 </div>
 
+<div class="box" style="margin-top:18px">
+  <h3>Solicitudes de inversión de clientes</h3>
+
+  <button
+    class="secondary"
+    type="button"
+    id="btnCargarSolicitudesInversion"
+  >
+    Actualizar solicitudes
+  </button>
+
+  <div style="overflow-x:auto; margin-top:14px">
+    <table>
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Oportunidad</th>
+          <th>Importe solicitado</th>
+          <th>Estado</th>
+          <th>Respuesta</th>
+        </tr>
+      </thead>
+      <tbody id="adminInvestmentRequestsRows">
+        <tr>
+          <td colspan="5">Pulsa actualizar solicitudes.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
   <div class="box" style="margin-top:18px">
     <h3>Historial de operaciones y auditoría</h3>
     <p class="muted" style="margin:5px 0 12px">
