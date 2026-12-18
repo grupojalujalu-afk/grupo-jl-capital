@@ -3700,11 +3700,12 @@ console.log('MOVIMIENTOS QUE RECIBE LA PANTALLA:', movimientos);
         error.message || 'No se pudieron cargar las oportunidades.';
     }
 
-    await cargarSolicitudesClienteInversion();
+       panel.style.display = 'block';
+
+    cargarSolicitudesClienteInversion();
   }
 
-    panel.style.display = 'block';
-    return;
+  return;
   }
   if (panel) panel.style.display = 'none';
 
