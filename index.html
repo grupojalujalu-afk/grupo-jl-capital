@@ -2882,7 +2882,9 @@ if (tab === 'inversiones') {
             <tr>
               <th>Fecha</th>
               <th>Movimiento</th>
+              <th>Concepto / Lugar</th>
               <th>Capital</th>
+              <th>Rendimiento</th>
               <th>Ganancia</th>
               <th>Referencia</th>
             </tr>
@@ -2894,13 +2896,19 @@ if (tab === 'inversiones') {
                 ? inversiones.map(i => `
                   <tr>
                     <td>${escaparInversion(i.fecha)}</td>
-                    <td>${escaparInversion(i.tipo)}</td>
-                    <td>${dineroInversion(i.capital)}</td>
-                    <td>${dineroInversion(i.ganancia)}</td>
-                    <td>${escaparInversion(i.referencia)}</td>
+                   <td>${escaparInversion(i.tipo)}</td>
+<td>${escaparInversion(i.concepto || '—')}</td>
+<td>${dineroInversion(i.capital)}</td>
+<td>${
+  i.tipo === 'INVERSION' && Number(i.tasa) > 0
+    ? escaparInversion(i.tasa) + ' % ' + escaparInversion(i.periodicidad)
+    : '—'
+}</td>
+<td>${dineroInversion(i.ganancia)}</td>
+<td>${escaparInversion(i.referencia)}</td>
                   </tr>
                 `).join('')
-                : '<tr><td colspan="5">Todavía no tienes inversiones registradas.</td></tr>'
+                : '<td colspan="7">Todavía no tienes inversiones registradas.</td></tr>'
             }
           </tbody>
         </table>
