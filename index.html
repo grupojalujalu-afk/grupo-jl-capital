@@ -2221,23 +2221,64 @@ sessionStorage.removeItem('jlcInvestmentOperationSignature');
           return;
         }
 
-        resultado.solicitudes.forEach(solicitud => {
-          const fila = document.createElement('tr');
+        
+resultado.solicitudes.forEach(solicitud => {
+  const fila = document.createElement('tr');
 
-          [
-            solicitud.cliente_nombre,
-            solicitud.concepto,
-            money(Number(solicitud.importe_solicitado)),
-            solicitud.estado,
-            solicitud.respuesta_admin || 'Sin respuesta'
-          ].forEach(valor => {
-            const celda = document.createElement('td');
-            celda.textContent = valor;
-            fila.appendChild(celda);
-          });
+  [
+    solicitud.cliente_nombre,
+    solicitud.concepto,
+    money(Number(solicitud.importe_solicitado)),
+    solicitud.estado,
+    solicitud.respuesta_admin || 'Sin respuesta'
+  ].forEach(valor => {
+    const celda = document.createElement('td');
+    celda.textContent = valor;
+    fila.appendChild(celda);
+  });
 
-          cuerpo.appendChild(fila);
-        });
+  const celdaAcciones = document.createElement('td');
+
+  if (solicitud.estado === 'PENDIENTE') {
+    const aprobar = document.createElement('button');
+    aprobar.type = 'button';
+    aprobar.textContent = 'Aprobar';
+    aprobar.className = 'primary';
+
+    aprobar.addEventListener('click', () => {
+      responderSolicitudInversionUI(solicitud.solicitud_id, 'APROBADA');
+    });
+
+    const rechazar = document.createElement('button');
+    rechazar.type = 'button';
+    rechazar.textContent = 'Rechazar';
+    rechazar.className = 'secondary';
+
+    rechazar.addEventListener('click', () => {
+      responderSolicitudInversionUI(solicitud.solicitud_id, 'RECHAZADA');
+    });
+
+    celdaAcciones.append(aprobar, rechazar);
+
+  } else if (solicitud.estado === 'APROBADA') {
+    const ejecutar = document.createElement('button');
+    ejecutar.type = 'button';
+    ejecutar.textContent = 'Marcar como ejecutada';
+    ejecutar.className = 'primary';
+
+    ejecutar.addEventListener('click', () => {
+      ejecutarSolicitudInversionUI(solicitud.solicitud_id);
+    });
+
+    celdaAcciones.appendChild(ejecutar);
+  } else {
+    celdaAcciones.textContent = 'Sin acciones pendientes';
+  }
+
+  fila.appendChild(celdaAcciones);
+  cuerpo.appendChild(fila);
+});
+
 
         toast('Solicitudes actualizadas.');
 
