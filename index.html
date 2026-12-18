@@ -2222,6 +2222,50 @@ async function responderSolicitudInversionUI(solicitudId, estado) {
   }
 }
 
+async function ejecutarSolicitudInversionUI(solicitudId) {
+  const confirmar = confirm(
+    '¿Confirmas que ya realizaste esta inversión fuera de la plataforma y deseas registrarla?'
+  );
+
+  if (!confirmar) {
+    return;
+  }
+
+  const adminKey = prompt('Introduce tu clave administrativa:');
+
+  if (!adminKey) {
+    toast('Operación cancelada.');
+    return;
+  }
+
+  try {
+    const response = await fetch(JLC_APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain;charset=UTF-8'
+      },
+      body: JSON.stringify({
+        accion: 'ejecutarSolicitudInversionAdmin',
+        adminKey: adminKey,
+        solicitud_id: solicitudId
+      })
+    });
+
+    const resultado = await response.json();
+
+    if (!resultado.ok) {
+      throw new Error(resultado.mensaje || 'No se pudo ejecutar la solicitud.');
+    }
+
+    toast(resultado.mensaje || 'Inversión registrada correctamente.');
+
+    panel.querySelector('#btnCargarSolicitudesInversion').click();
+
+  } catch (error) {
+    toast(error.message || 'Error al ejecutar la inversión.');
+  }
+}
+
   panel.querySelector('#loadAuditHistory')
   .addEventListener('click', () => {
     cargarHistorialAuditoria();
