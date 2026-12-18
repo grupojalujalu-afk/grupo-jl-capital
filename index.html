@@ -2177,6 +2177,77 @@ sessionStorage.removeItem('jlcInvestmentOperationSignature');
   .addEventListener('click', () => {
     cargarHistorialAuditoria();
   });  
+    
+  panel.querySelector('#btnCargarSolicitudesInversion')
+    .addEventListener('click', async () => {
+      const adminKey = prompt('Introduce tu clave administrativa:');
+
+      if (!adminKey) {
+        toast('Consulta cancelada.');
+        return;
+      }
+
+      const boton = panel.querySelector('#btnCargarSolicitudesInversion');
+      const textoOriginal = boton.textContent;
+      const cuerpo = panel.querySelector('#adminInvestmentRequestsRows');
+
+      boton.disabled = true;
+      boton.textContent = 'Consultando...';
+
+      try {
+        const response = await fetch(JLC_APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=UTF-8'
+          },
+          body: JSON.stringify({
+            accion: 'listarSolicitudesInversion',
+            adminKey: adminKey
+          })
+        });
+
+        const resultado = await response.json();
+
+        if (!resultado.ok) {
+          throw new Error(resultado.mensaje || 'No se pudieron consultar las solicitudes.');
+        }
+
+        cuerpo.replaceChildren();
+
+        if (!resultado.solicitudes || resultado.solicitudes.length === 0) {
+          cuerpo.innerHTML =
+            '<tr><td colspan="5">Todavía no hay solicitudes de inversión.</td></tr>';
+          return;
+        }
+
+        resultado.solicitudes.forEach(solicitud => {
+          const fila = document.createElement('tr');
+
+          [
+            solicitud.cliente_nombre,
+            solicitud.concepto,
+            money(Number(solicitud.importe_solicitado)),
+            solicitud.estado,
+            solicitud.respuesta_admin || 'Sin respuesta'
+          ].forEach(valor => {
+            const celda = document.createElement('td');
+            celda.textContent = valor;
+            fila.appendChild(celda);
+          });
+
+          cuerpo.appendChild(fila);
+        });
+
+        toast('Solicitudes actualizadas.');
+
+      } catch (error) {
+        toast(error.message || 'Error al consultar solicitudes.');
+      } finally {
+        boton.disabled = false;
+        boton.textContent = textoOriginal;
+      }
+    });
+
     const heading=admin.querySelector('.section-head');if(heading)heading.insertAdjacentElement('afterend',panel);else admin.prepend(panel);
     console.log('SE EJECUTA LA CARGA DE CLIENTES');
 
